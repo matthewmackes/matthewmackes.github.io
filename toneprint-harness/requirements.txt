@@ -1,0 +1,5 @@
+# Vision-based GUI automation. Pinned loosely; bump as needed.
+pyautogui>=0.9.54
+opencv-python>=4.8      # enables confidence= matching in pyautogui.locate*
+pyyaml>=6.0
+pillow>=10.0

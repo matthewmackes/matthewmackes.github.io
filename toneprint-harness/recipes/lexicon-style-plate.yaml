@@ -1,0 +1,29 @@
+# Lexicon-Style Plate — for TC Electronic Hall of Fame 2
+#
+# Character target: the Lexicon 224 / PCM70 "Rich Plate" lineage —
+#   very high diffusion (dense, smooth, never grainy), a bright-but-tamed top,
+#   tight low end, and a subtle chorused tail (Lexicon's "mode enhancement").
+#
+# Values are in engineering units (s, ms, Hz, %); the harness converts each to a
+# slider position using the range/scale declared per control in controls.yaml.
+
+name: "Lexicon-Style Plate"
+base_template: "Plate"          # start from the HOF2 Plate algorithm, not a blank patch
+
+reverb:
+  decay:        2.1   # s   — classic plate length, not a cavernous hall
+  pre_delay:    20    # ms  — short & tight. (PCM70 "Steel Plate" ran long at 142ms;
+                      #        bump this toward 100+ for a lusher, more washed variant)
+  diffusion:    88    # %   — HIGH. the defining plate trait: dense and smooth
+  early_refl:   10    # %   — minimal; plates have almost no discrete early reflections
+  mod_rate:     18    # %   — slow
+  mod_depth:    25    # %   — subtle chorused-tail shimmer (the "Lexicon" character)
+  hi_cut:       9000  # Hz  — tame fizz while staying bright
+  lo_cut:       180   # Hz  — keep the low end tight so the tail doesn't get muddy
+  mix:          35    # %   — or hand this to a knob below instead
+
+# Reassign the physical pedal knobs — the thing you genuinely can't do without the Editor.
+knob_map:
+  decay_knob: { param: decay,  min: 1.2,  max: 4.0   }   # decay range, in seconds
+  tone_knob:  { param: hi_cut, min: 5000, max: 12000 }   # hi-cut sweep, in Hz
+  fx_level:   { param: mix,    min: 10,   max: 60    }   # wet mix, in %

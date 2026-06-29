@@ -1,0 +1,35 @@
+# Calibration map: how each recipe field becomes a screen gesture.
+#
+# Copy this to controls.yaml and fill in real numbers via calibrate.py, OR by hand:
+#   anchor       PNG template (in img/) of the control's text label — used to locate it
+#   track_dx/dy  pixel offset from the FOUND ANCHOR CENTER to the LEFT END of the slider track
+#   len_px       pixel length of the slider's travel (left end -> right end)
+#   axis         "x" (horizontal slider) or "y" (vertical)
+#   min/max      the engineering-unit values at the two ends of the travel
+#   scale        "linear" or "log" (use "log" for frequency controls)
+#
+# A control whose min/max is omitted is treated as a raw 0-100 percent slider.
+
+reverb:
+  decay:      { anchor: img/decay.png,      track_dx: 0, track_dy: 28, len_px: 240, axis: x, min: 0.3,  max: 6.0,   scale: linear }
+  pre_delay:  { anchor: img/predelay.png,   track_dx: 0, track_dy: 28, len_px: 240, axis: x, min: 0,    max: 200,   scale: linear }
+  diffusion:  { anchor: img/diffusion.png,  track_dx: 0, track_dy: 28, len_px: 240, axis: x, min: 0,    max: 100,   scale: linear }
+  early_refl: { anchor: img/earlyrefl.png,  track_dx: 0, track_dy: 28, len_px: 240, axis: x, min: 0,    max: 100,   scale: linear }
+  mod_rate:   { anchor: img/modrate.png,    track_dx: 0, track_dy: 28, len_px: 240, axis: x, min: 0,    max: 100,   scale: linear }
+  mod_depth:  { anchor: img/moddepth.png,   track_dx: 0, track_dy: 28, len_px: 240, axis: x, min: 0,    max: 100,   scale: linear }
+  hi_cut:     { anchor: img/hicut.png,      track_dx: 0, track_dy: 28, len_px: 240, axis: x, min: 2000, max: 20000, scale: log }
+  lo_cut:     { anchor: img/locut.png,      track_dx: 0, track_dy: 28, len_px: 240, axis: x, min: 20,   max: 1000,  scale: log }
+  mix:        { anchor: img/mix.png,        track_dx: 0, track_dy: 28, len_px: 240, axis: x, min: 0,    max: 100,   scale: linear }
+
+# Clickable UI elements (not sliders).
+buttons:
+  template_plate: { anchor: img/template_plate.png }   # the "Plate" template tile
+  save:           { anchor: img/save.png }
+  beam:           { anchor: img/beam.png }
+
+# Knob-assignment dropdowns: anchor of the dropdown, plus the menu item per parameter.
+# Filled in during calibration; left as a stub here.
+knobs:
+  decay_knob: { anchor: img/knob_decay.png,  items: {} }
+  tone_knob:  { anchor: img/knob_tone.png,   items: {} }
+  fx_level:   { anchor: img/knob_fxlevel.png, items: {} }
