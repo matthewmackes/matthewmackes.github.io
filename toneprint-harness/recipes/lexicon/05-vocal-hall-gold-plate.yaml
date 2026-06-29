@@ -1,0 +1,21 @@
+name: "Lexicon Vocal Hall (Gold Plate)"
+pedal: "Hall of Fame 2"
+effect: reverb
+base_template: "Plate"
+# Medium, warm, flattering — the "Gold Plate"/vocal-hall blend used to sweeten
+# leads and vocals. Darker top than the Rich Plate, longer pre-delay to keep the
+# dry signal present and intelligible.
+params:
+  decay:      1.8     # s
+  pre_delay:  35      # ms keeps the source up front
+  diffusion:  82      # %
+  early_refl: 18      # %
+  mod_rate:   12      # %
+  mod_depth:  18      # %
+  hi_cut:     7500    # Hz warm
+  lo_cut:     150     # Hz
+  mix:        30      # %
+knob_map:
+  knob_1: { param: decay, min: 1.0, max: 3.0 }
+  knob_2: { param: pre_delay, min: 10, max: 80 }
+  knob_3: { param: mix, min: 10, max: 55 }

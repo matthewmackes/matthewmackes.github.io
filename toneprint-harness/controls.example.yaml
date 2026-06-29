@@ -1,35 +1,89 @@
-# Calibration map: how each recipe field becomes a screen gesture.
+# Calibration map: how each recipe param becomes a screen gesture, per effect type.
 #
-# Copy this to controls.yaml and fill in real numbers via calibrate.py, OR by hand:
+# Copy to controls.yaml and fill in real numbers via calibrate.py, OR by hand:
 #   anchor       PNG template (in img/) of the control's text label — used to locate it
-#   track_dx/dy  pixel offset from the FOUND ANCHOR CENTER to the LEFT END of the slider track
+#   track_dx/dy  pixel offset from the FOUND ANCHOR CENTER to the LEFT end of the track
 #   len_px       pixel length of the slider's travel (left end -> right end)
-#   axis         "x" (horizontal slider) or "y" (vertical)
-#   min/max      the engineering-unit values at the two ends of the travel
-#   scale        "linear" or "log" (use "log" for frequency controls)
+#   axis         "x" (horizontal) or "y" (vertical)
+#   min/max      engineering-unit values at the two ends of the travel
+#   scale        "linear" or "log" (use "log" for frequency / time controls that sweep wide)
 #
-# A control whose min/max is omitted is treated as a raw 0-100 percent slider.
+# Each TonePrint pedal has its own editor, so calibrate the effects you actually use.
+# The numbers below are ILLUSTRATIVE defaults so `--dry-run` produces sane output; they
+# are NOT real screen coordinates. calibrate.py overwrites them with measured values.
 
-reverb:
-  decay:      { anchor: img/decay.png,      track_dx: 0, track_dy: 28, len_px: 240, axis: x, min: 0.3,  max: 6.0,   scale: linear }
-  pre_delay:  { anchor: img/predelay.png,   track_dx: 0, track_dy: 28, len_px: 240, axis: x, min: 0,    max: 200,   scale: linear }
-  diffusion:  { anchor: img/diffusion.png,  track_dx: 0, track_dy: 28, len_px: 240, axis: x, min: 0,    max: 100,   scale: linear }
-  early_refl: { anchor: img/earlyrefl.png,  track_dx: 0, track_dy: 28, len_px: 240, axis: x, min: 0,    max: 100,   scale: linear }
-  mod_rate:   { anchor: img/modrate.png,    track_dx: 0, track_dy: 28, len_px: 240, axis: x, min: 0,    max: 100,   scale: linear }
-  mod_depth:  { anchor: img/moddepth.png,   track_dx: 0, track_dy: 28, len_px: 240, axis: x, min: 0,    max: 100,   scale: linear }
-  hi_cut:     { anchor: img/hicut.png,      track_dx: 0, track_dy: 28, len_px: 240, axis: x, min: 2000, max: 20000, scale: log }
-  lo_cut:     { anchor: img/locut.png,      track_dx: 0, track_dy: 28, len_px: 240, axis: x, min: 20,   max: 1000,  scale: log }
-  mix:        { anchor: img/mix.png,        track_dx: 0, track_dy: 28, len_px: 240, axis: x, min: 0,    max: 100,   scale: linear }
+_defaults: &slider { track_dx: 0, track_dy: 28, len_px: 240, axis: x }
 
-# Clickable UI elements (not sliders).
+effects:
+  reverb:        # TC Hall of Fame 2
+    decay:      { <<: *slider, anchor: img/reverb_decay.png,      min: 0.3,  max: 6.0,   scale: linear }
+    pre_delay:  { <<: *slider, anchor: img/reverb_predelay.png,   min: 0,    max: 200,   scale: linear }
+    diffusion:  { <<: *slider, anchor: img/reverb_diffusion.png,  min: 0,    max: 100,   scale: linear }
+    early_refl: { <<: *slider, anchor: img/reverb_earlyrefl.png,  min: 0,    max: 100,   scale: linear }
+    mod_rate:   { <<: *slider, anchor: img/reverb_modrate.png,    min: 0,    max: 100,   scale: linear }
+    mod_depth:  { <<: *slider, anchor: img/reverb_moddepth.png,   min: 0,    max: 100,   scale: linear }
+    hi_cut:     { <<: *slider, anchor: img/reverb_hicut.png,      min: 2000, max: 20000, scale: log }
+    lo_cut:     { <<: *slider, anchor: img/reverb_locut.png,      min: 20,   max: 1000,  scale: log }
+    mix:        { <<: *slider, anchor: img/reverb_mix.png,        min: 0,    max: 100,   scale: linear }
+
+  delay:         # TC Flashback 2
+    time_ms:    { <<: *slider, anchor: img/delay_time.png,        min: 20,   max: 1500,  scale: log }
+    feedback:   { <<: *slider, anchor: img/delay_feedback.png,    min: 0,    max: 100,   scale: linear }
+    mod_rate:   { <<: *slider, anchor: img/delay_modrate.png,     min: 0,    max: 100,   scale: linear }
+    mod_depth:  { <<: *slider, anchor: img/delay_moddepth.png,    min: 0,    max: 100,   scale: linear }
+    hi_cut:     { <<: *slider, anchor: img/delay_hicut.png,       min: 2000, max: 20000, scale: log }
+    lo_cut:     { <<: *slider, anchor: img/delay_locut.png,       min: 20,   max: 1000,  scale: log }
+    mix:        { <<: *slider, anchor: img/delay_mix.png,         min: 0,    max: 100,   scale: linear }
+
+  chorus:        # TC Corona Chorus
+    speed:      { <<: *slider, anchor: img/chorus_speed.png,      min: 0,    max: 100,   scale: linear }
+    depth:      { <<: *slider, anchor: img/chorus_depth.png,      min: 0,    max: 100,   scale: linear }
+    delay_ms:   { <<: *slider, anchor: img/chorus_delay.png,      min: 1,    max: 40,    scale: linear }
+    hi_cut:     { <<: *slider, anchor: img/chorus_hicut.png,      min: 2000, max: 20000, scale: log }
+    lo_cut:     { <<: *slider, anchor: img/chorus_locut.png,      min: 20,   max: 1000,  scale: log }
+    mix:        { <<: *slider, anchor: img/chorus_mix.png,        min: 0,    max: 100,   scale: linear }
+
+  flanger:       # TC Vortex Flanger
+    speed:      { <<: *slider, anchor: img/flanger_speed.png,     min: 0,    max: 100,   scale: linear }
+    depth:      { <<: *slider, anchor: img/flanger_depth.png,     min: 0,    max: 100,   scale: linear }
+    feedback:   { <<: *slider, anchor: img/flanger_feedback.png,  min: 0,    max: 100,   scale: linear }
+    manual:     { <<: *slider, anchor: img/flanger_manual.png,    min: 0,    max: 100,   scale: linear }
+    hi_cut:     { <<: *slider, anchor: img/flanger_hicut.png,     min: 2000, max: 20000, scale: log }
+    mix:        { <<: *slider, anchor: img/flanger_mix.png,       min: 0,    max: 100,   scale: linear }
+
+  phaser:        # TC Helix Phaser
+    speed:      { <<: *slider, anchor: img/phaser_speed.png,      min: 0,    max: 100,   scale: linear }
+    depth:      { <<: *slider, anchor: img/phaser_depth.png,      min: 0,    max: 100,   scale: linear }
+    feedback:   { <<: *slider, anchor: img/phaser_feedback.png,   min: 0,    max: 100,   scale: linear }
+    stages:     { <<: *slider, anchor: img/phaser_stages.png,     min: 2,    max: 12,    scale: linear }
+    mix:        { <<: *slider, anchor: img/phaser_mix.png,        min: 0,    max: 100,   scale: linear }
+
+  pitch:         # TC Quintessence / Brainwaves (micro-pitch / detune)
+    detune_cents: { <<: *slider, anchor: img/pitch_detune.png,    min: -50,  max: 50,    scale: linear }
+    voice_mix:  { <<: *slider, anchor: img/pitch_voicemix.png,    min: 0,    max: 100,   scale: linear }
+    delay_ms:   { <<: *slider, anchor: img/pitch_delay.png,       min: 0,    max: 50,    scale: linear }
+    hi_cut:     { <<: *slider, anchor: img/pitch_hicut.png,       min: 2000, max: 20000, scale: log }
+    mix:        { <<: *slider, anchor: img/pitch_mix.png,         min: 0,    max: 100,   scale: linear }
+
+  tremolo:       # TC Pipeline Tap Tremolo
+    speed:      { <<: *slider, anchor: img/trem_speed.png,        min: 0,    max: 100,   scale: linear }
+    depth:      { <<: *slider, anchor: img/trem_depth.png,        min: 0,    max: 100,   scale: linear }
+    shape:      { <<: *slider, anchor: img/trem_shape.png,        min: 0,    max: 100,   scale: linear }
+    mix:        { <<: *slider, anchor: img/trem_mix.png,          min: 0,    max: 100,   scale: linear }
+
+# Clickable template/algorithm tiles (one per pedal as you calibrate them).
 buttons:
-  template_plate: { anchor: img/template_plate.png }   # the "Plate" template tile
-  save:           { anchor: img/save.png }
-  beam:           { anchor: img/beam.png }
+  template_plate:        { anchor: img/template_plate.png }
+  template_hall:         { anchor: img/template_hall.png }
+  template_room:         { anchor: img/template_room.png }
+  template_tape:         { anchor: img/template_tape.png }
+  template_analog:       { anchor: img/template_analog.png }
+  save:                  { anchor: img/save.png }
+  beam:                  { anchor: img/beam.png }
 
-# Knob-assignment dropdowns: anchor of the dropdown, plus the menu item per parameter.
-# Filled in during calibration; left as a stub here.
+# Knob-assignment dropdowns: anchor of the dropdown + menu item per parameter.
+# Filled in during calibration; left as stubs here.
 knobs:
-  decay_knob: { anchor: img/knob_decay.png,  items: {} }
-  tone_knob:  { anchor: img/knob_tone.png,   items: {} }
-  fx_level:   { anchor: img/knob_fxlevel.png, items: {} }
+  knob_1: { anchor: img/knob_1.png, items: {} }
+  knob_2: { anchor: img/knob_2.png, items: {} }
+  knob_3: { anchor: img/knob_3.png, items: {} }

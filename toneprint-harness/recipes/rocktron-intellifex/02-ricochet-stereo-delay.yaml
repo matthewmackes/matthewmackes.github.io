@@ -1,0 +1,19 @@
+name: "Intellifex Ricochet Stereo Delay"
+pedal: "Flashback 2"
+effect: delay
+base_template: "analog"
+# The "Ricochet" bouncing stereo delay — medium time, moderate feedback, a touch of
+# tail modulation so repeats blur into a wash. Set time_ms to taste/tempo (this is
+# ~dotted-eighth at ~118 BPM).
+params:
+  time_ms:   380     # ms
+  feedback:  38      # %
+  mod_rate:  20      # %
+  mod_depth: 15      # %  gentle chorused repeats
+  hi_cut:    8000    # Hz repeats darken as they decay
+  lo_cut:    150     # Hz
+  mix:       35      # %
+knob_map:
+  knob_1: { param: time_ms, min: 80, max: 900 }
+  knob_2: { param: feedback, min: 10, max: 70 }
+  knob_3: { param: mix, min: 15, max: 55 }

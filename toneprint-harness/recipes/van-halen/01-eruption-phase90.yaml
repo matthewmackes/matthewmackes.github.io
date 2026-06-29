@@ -1,0 +1,16 @@
+name: "VH Eruption — Phase 90"
+pedal: "Helix Phaser"
+effect: phaser
+# Eddie's MXR Phase 90 (script logo): a single-knob 4-stage phaser at a medium
+# sweep — thick, liquid, vocal. The "Eruption"/"Atomic Punk" swirl. No feedback
+# knob on the original, so keep resonance modest.
+params:
+  speed:    45      # %  medium
+  depth:    80      # %  wide sweep
+  feedback: 30      # %  gentle (the script 90 is smooth, not resonant)
+  stages:   4       # classic 4-stage
+  mix:      50      # %  full phaser in the path
+knob_map:
+  knob_1: { param: speed, min: 15, max: 75 }
+  knob_2: { param: depth, min: 40, max: 95 }
+  knob_3: { param: feedback, min: 0, max: 60 }

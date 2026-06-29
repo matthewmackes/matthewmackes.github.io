@@ -1,0 +1,17 @@
+name: "Intellifex Chorus-Verb Clean Wash"
+pedal: "Corona Chorus"
+effect: chorus
+# The slow, deep, glassy chorus half of the Intellifex's chorus+reverb clean patch.
+# Pair this on a Corona with one of the Lexicon/Hyperverb reverbs on a HOF for the
+# full lush rack-clean wash.
+params:
+  speed:    12      # %  slow
+  depth:    50      # %  deep
+  delay_ms: 18      # ms
+  hi_cut:   12000   # Hz
+  lo_cut:   150     # Hz
+  mix:      40      # %
+knob_map:
+  knob_1: { param: depth, min: 20, max: 80 }
+  knob_2: { param: speed, min: 4, max: 40 }
+  knob_3: { param: mix, min: 20, max: 60 }

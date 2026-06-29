@@ -1,0 +1,16 @@
+name: "80s Lush Stereo Chorus"
+pedal: "Corona Chorus"
+effect: chorus
+# The quintessential 80s clean: wide, shimmering stereo chorus (Andy Summers /
+# Hall & Oates / countless ballad cleans). Medium speed, generous depth, bright.
+params:
+  speed:    18      # %
+  depth:    45      # %
+  delay_ms: 15      # ms
+  hi_cut:   13000   # Hz glassy
+  lo_cut:   140     # Hz
+  mix:      50      # %
+knob_map:
+  knob_1: { param: depth, min: 15, max: 75 }
+  knob_2: { param: speed, min: 6, max: 50 }
+  knob_3: { param: mix, min: 25, max: 60 }

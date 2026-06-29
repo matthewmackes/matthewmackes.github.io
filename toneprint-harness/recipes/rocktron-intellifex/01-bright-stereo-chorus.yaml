@@ -1,0 +1,17 @@
+name: "Intellifex Bright Stereo Chorus"
+pedal: "Corona Chorus"
+effect: chorus
+# The Intellifex's calling card: a clean, wide, hi-fi stereo chorus — shimmery and
+# bright, the lush 90s rack-clean tone. Fast-ish and shallow so it sparkles rather
+# than seasicks.
+params:
+  speed:    22      # %
+  depth:    35      # %
+  delay_ms: 12      # ms
+  hi_cut:   14000   # Hz bright digital top
+  lo_cut:   120     # Hz
+  mix:      45      # %
+knob_map:
+  knob_1: { param: speed, min: 5, max: 60 }
+  knob_2: { param: depth, min: 10, max: 70 }
+  knob_3: { param: mix, min: 20, max: 60 }

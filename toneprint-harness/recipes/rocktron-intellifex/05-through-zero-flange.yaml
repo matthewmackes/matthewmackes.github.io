@@ -1,0 +1,16 @@
+name: "Intellifex Through-Zero Flange"
+pedal: "Vortex Flanger"
+effect: flanger
+# Deep, resonant jet-flange with high feedback for that hollow through-zero sweep —
+# the dramatic modulation the Intellifex was known for on big stereo rhythm parts.
+params:
+  speed:    10      # %  slow sweep
+  depth:    60      # %
+  feedback: 55      # %  resonant, metallic
+  manual:   40      # %  center of the sweep
+  hi_cut:   12000   # Hz
+  mix:      50      # %
+knob_map:
+  knob_1: { param: speed, min: 3, max: 50 }
+  knob_2: { param: feedback, min: 20, max: 85 }
+  knob_3: { param: depth, min: 20, max: 80 }

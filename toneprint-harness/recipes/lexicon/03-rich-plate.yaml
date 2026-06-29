@@ -1,0 +1,22 @@
+name: "Lexicon Rich Plate"
+pedal: "Hall of Fame 2"
+effect: reverb
+base_template: "Plate"
+# The 224/PCM70 "Rich Plate": very high diffusion (dense, smooth, never grainy),
+# bright-but-tamed top, tight lows, and a subtle chorused tail. The classic
+# pop/rock vocal & snare plate. Push pre_delay toward ~142ms for the lusher
+# PCM70 "Steel Plate" variant.
+params:
+  decay:      2.1     # s
+  pre_delay:  20      # ms
+  diffusion:  88      # %  the defining plate trait
+  early_refl: 10      # %  plates have almost no discrete early reflections
+  mod_rate:   18      # %
+  mod_depth:  25      # %  subtle shimmer
+  hi_cut:     9000    # Hz bright without fizz
+  lo_cut:     180     # Hz keep lows tight
+  mix:        35      # %
+knob_map:
+  knob_1: { param: decay, min: 1.2, max: 4.0 }
+  knob_2: { param: hi_cut, min: 5000, max: 12000 }
+  knob_3: { param: mix, min: 10, max: 60 }

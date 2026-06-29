@@ -1,0 +1,21 @@
+name: "Lexicon 480L Random Hall"
+pedal: "Hall of Fame 2"
+effect: reverb
+base_template: "Hall"
+# The 480L's signature is "randomized" reflections + more tail movement (the
+# forerunner of Spin/Wander). Longer and more three-dimensional than the 224, with
+# noticeably more modulation to keep the tail alive and ringing-free.
+params:
+  decay:      3.8     # s
+  pre_delay:  30      # ms
+  diffusion:  70      # %
+  early_refl: 20      # %
+  mod_rate:   30      # %  faster movement than the 224
+  mod_depth:  40      # %  the "random"/spin character
+  hi_cut:     10000   # Hz brighter, more hi-fi than the 224
+  lo_cut:     100     # Hz
+  mix:        33      # %
+knob_map:
+  knob_1: { param: decay, min: 2.0, max: 6.0 }
+  knob_2: { param: mod_depth, min: 10, max: 70 }
+  knob_3: { param: mix, min: 10, max: 60 }

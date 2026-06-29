@@ -1,0 +1,16 @@
+name: "VH Brown Micro-Pitch Doubler"
+pedal: "Brainwaves Pitch (or Quintessence)"
+effect: pitch
+# The Eventide H910 Harmonizer trick — a tiny detune (a few cents up and down) with
+# a short delay, panned, to fatten the "brown sound" into a wide doubled wall. Keep
+# detune small or it goes seasick; the magic is in subtlety + stereo spread.
+params:
+  detune_cents: -7      # cents (pair with +7 on the other voice for stereo width)
+  voice_mix:    45      # %  detuned voice vs dry
+  delay_ms:     12      # ms tiny offset = doubling, not slap
+  hi_cut:       9000    # Hz
+  mix:          40      # %
+knob_map:
+  knob_1: { param: detune_cents, min: -15, max: 15 }
+  knob_2: { param: voice_mix, min: 20, max: 70 }
+  knob_3: { param: mix, min: 20, max: 60 }

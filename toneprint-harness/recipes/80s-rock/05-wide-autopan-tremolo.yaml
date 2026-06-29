@@ -1,0 +1,15 @@
+name: "80s Wide Auto-Pan Tremolo"
+pedal: "Pipeline Tap Tremolo"
+effect: tremolo
+# The synth-pop/new-wave stereo throb — deep, smooth tremolo set fully wet so it
+# acts like an auto-panner across a stereo rig. Shape leans triangle/sine for a
+# smooth sweep rather than a hard chop.
+params:
+  speed:  35      # %
+  depth:  70      # %  deep throb
+  shape:  40      # %  toward sine/triangle (smooth)
+  mix:    100     # %  fully wet = pan/throb effect
+knob_map:
+  knob_1: { param: speed, min: 10, max: 70 }
+  knob_2: { param: depth, min: 20, max: 90 }
+  knob_3: { param: shape, min: 0, max: 100 }

@@ -1,0 +1,16 @@
+name: "VH Unchained — MXR Flanger"
+pedal: "Vortex Flanger"
+effect: flanger
+# The MXR M117 flanger from "Unchained" and "And the Cradle Will Rock" — big,
+# wide, resonant, slow-ish jet sweep with high feedback. Drenched on the rhythm.
+params:
+  speed:    22      # %
+  depth:    75      # %  wide
+  feedback: 60      # %  resonant whoosh
+  manual:   50      # %
+  hi_cut:   10000   # Hz
+  mix:      55      # %
+knob_map:
+  knob_1: { param: speed, min: 8, max: 60 }
+  knob_2: { param: feedback, min: 25, max: 85 }
+  knob_3: { param: depth, min: 30, max: 90 }

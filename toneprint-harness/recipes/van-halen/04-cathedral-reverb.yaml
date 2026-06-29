@@ -1,0 +1,21 @@
+name: "VH Cathedral"
+pedal: "Hall of Fame 2"
+effect: reverb
+base_template: "Hall"
+# The "Cathedral" from Diver Down — huge, slow, organ-like reverb swells. Very long
+# decay, generous pre-delay, moderate diffusion so the bloom stays grand and clear.
+# Best with volume-swell picking (or a volume pedal) into it.
+params:
+  decay:      5.0     # s  cavernous
+  pre_delay:  40      # ms
+  diffusion:  70      # %
+  early_refl: 15      # %
+  mod_rate:   20      # %
+  mod_depth:  30      # %  keeps the long tail moving
+  hi_cut:     9000    # Hz
+  lo_cut:     120     # Hz
+  mix:        40      # %
+knob_map:
+  knob_1: { param: decay, min: 2.5, max: 6.0 }
+  knob_2: { param: mix, min: 20, max: 70 }
+  knob_3: { param: pre_delay, min: 10, max: 90 }

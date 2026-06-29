@@ -1,0 +1,16 @@
+name: "80s Arena Jet Flanger"
+pedal: "Vortex Flanger"
+effect: flanger
+# Big arena-rhythm jet flange — fast-ish, deep, very resonant for that metallic
+# whoosh on palm-muted chords (Van Halen, Heart, Def Leppard rhythm beds).
+params:
+  speed:    30      # %
+  depth:    70      # %
+  feedback: 70      # %  screaming jet
+  manual:   45      # %
+  hi_cut:   11000   # Hz
+  mix:      50      # %
+knob_map:
+  knob_1: { param: speed, min: 10, max: 65 }
+  knob_2: { param: feedback, min: 30, max: 90 }
+  knob_3: { param: depth, min: 30, max: 90 }

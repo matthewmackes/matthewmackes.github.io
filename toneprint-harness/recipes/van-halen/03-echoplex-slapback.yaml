@@ -1,0 +1,19 @@
+name: "VH Echoplex Slapback"
+pedal: "Flashback 2"
+effect: delay
+base_template: "tape"
+# Eddie's Echoplex EP-3 — short tape slapback, low feedback, dark repeats with the
+# wow/flutter of tape. The subtle thickening behind the brown sound (and a preamp
+# boost in real life). Single bright slap, not a wash.
+params:
+  time_ms:   310     # ms short slap
+  feedback:  25      # %  one or two repeats
+  mod_rate:  15      # %  tape wow/flutter
+  mod_depth: 20      # %
+  hi_cut:    6000    # Hz dark tape repeats
+  lo_cut:    150     # Hz
+  mix:       28      # %
+knob_map:
+  knob_1: { param: time_ms, min: 120, max: 500 }
+  knob_2: { param: feedback, min: 5, max: 45 }
+  knob_3: { param: mix, min: 10, max: 45 }

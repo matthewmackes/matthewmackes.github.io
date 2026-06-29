@@ -1,0 +1,19 @@
+name: "80s Dotted-Eighth Delay (The Edge)"
+pedal: "Flashback 2"
+effect: delay
+base_template: "analog"
+# The U2/Edge rhythmic dotted-eighth — bright digital-ish repeats that interlock
+# with the dry note to imply a faster part. time_ms here is a dotted-eighth at
+# ~140 BPM; retune to your tempo (dotted-8th ms = 60000 / BPM * 0.75).
+params:
+  time_ms:   321     # ms dotted-eighth @ ~140 BPM
+  feedback:  35      # %  2-3 audible repeats
+  mod_rate:  10      # %
+  mod_depth: 8       # %  barely-there movement
+  hi_cut:    9000    # Hz
+  lo_cut:    160     # Hz
+  mix:       40      # %
+knob_map:
+  knob_1: { param: time_ms, min: 150, max: 600 }
+  knob_2: { param: feedback, min: 15, max: 60 }
+  knob_3: { param: mix, min: 20, max: 55 }

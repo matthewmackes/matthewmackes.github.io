@@ -1,0 +1,20 @@
+name: "Intellifex Hyperverb Ambient Hall"
+pedal: "Hall of Fame 2"
+effect: reverb
+base_template: "Hall"
+# The Intellifex "Hyperverb" ambient hall — bright, modulated, spacious. More tail
+# movement than a vintage Lexicon hall, voiced for big stereo clean and lead washes.
+params:
+  decay:      2.6     # s
+  pre_delay:  18      # ms
+  diffusion:  78      # %
+  early_refl: 22      # %
+  mod_rate:   25      # %
+  mod_depth:  30      # %  lively, shimmering tail
+  hi_cut:     11000   # Hz bright
+  lo_cut:     120     # Hz
+  mix:        32      # %
+knob_map:
+  knob_1: { param: decay, min: 1.2, max: 4.5 }
+  knob_2: { param: mod_depth, min: 10, max: 60 }
+  knob_3: { param: mix, min: 10, max: 55 }

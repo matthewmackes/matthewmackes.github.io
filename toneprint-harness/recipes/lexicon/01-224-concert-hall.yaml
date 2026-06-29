@@ -1,0 +1,21 @@
+name: "Lexicon 224 Concert Hall"
+pedal: "Hall of Fame 2"
+effect: reverb
+base_template: "Hall"
+# The defining 80s lush hall: long, smooth, slightly dark, with a faint chorused
+# tail. Heard on countless records (the 224 was THE studio hall). Bright but never
+# brittle; diffusion high enough to be seamless without smearing transients.
+params:
+  decay:      3.2     # s
+  pre_delay:  24      # ms
+  diffusion:  76      # %
+  early_refl: 25      # %
+  mod_rate:   14      # %  slow
+  mod_depth:  20      # %  subtle "chorused tail" shimmer
+  hi_cut:     8000    # Hz vintage-dark top
+  lo_cut:     120     # Hz
+  mix:        30      # %
+knob_map:
+  knob_1: { param: decay, min: 1.5, max: 5.0 }
+  knob_2: { param: hi_cut, min: 5000, max: 12000 }
+  knob_3: { param: mix, min: 10, max: 55 }

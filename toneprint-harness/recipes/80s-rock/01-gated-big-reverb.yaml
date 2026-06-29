@@ -1,0 +1,21 @@
+name: "80s Gated-Style Big Reverb"
+pedal: "Hall of Fame 2"
+effect: reverb
+base_template: "Room"
+# The Padgham/Collins gated-reverb era — huge, bright, dense bloom that stops short.
+# A real gate isn't on the HOF, so we emulate it: very dense diffusion + lots of
+# early reflections + a deliberately SHORT decay so it slams and cuts off.
+params:
+  decay:      1.4     # s  short = pseudo-gate
+  pre_delay:  10      # ms
+  diffusion:  85      # %  wall-of-sound density
+  early_refl: 45      # %  big explosive front
+  mod_rate:   8       # %
+  mod_depth:  10      # %
+  hi_cut:     11000   # Hz bright and aggressive
+  lo_cut:     200     # Hz
+  mix:        45      # %
+knob_map:
+  knob_1: { param: decay, min: 0.6, max: 2.2 }
+  knob_2: { param: early_refl, min: 20, max: 70 }
+  knob_3: { param: mix, min: 20, max: 60 }

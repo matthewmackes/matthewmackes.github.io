@@ -1,0 +1,21 @@
+name: "Lexicon PCM70 Tiled Room"
+pedal: "Hall of Fame 2"
+effect: reverb
+base_template: "Room"
+# The famous PCM70 "Tiled Room" / dense ambience: short, bright, hard-surfaced,
+# very early-reflection-forward so it reads as a real space rather than a tail.
+# Great for adding size to cleans and snares without a long wash.
+params:
+  decay:      1.1     # s  short
+  pre_delay:  8       # ms
+  diffusion:  80      # %
+  early_refl: 55      # %  the "tiled" reflective surfaces
+  mod_rate:   8       # %
+  mod_depth:  10      # %  minimal
+  hi_cut:     12000   # Hz bright, glassy tiles
+  lo_cut:     200     # Hz
+  mix:        28      # %
+knob_map:
+  knob_1: { param: decay, min: 0.5, max: 2.0 }
+  knob_2: { param: early_refl, min: 20, max: 80 }
+  knob_3: { param: mix, min: 10, max: 50 }

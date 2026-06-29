@@ -1,16 +1,17 @@
 #!/usr/bin/env python3
-"""Interactive calibration: capture anchor images + slider geometry for the Editor.
+"""Interactive calibration: capture anchor images + slider geometry for one effect.
 
-Run this once (re-run if the window moves/resizes or the theme changes). For each
-control you'll: hover its on-screen label, then mark the two ends of its slider
-track. The result is written to controls.yaml and img/*.png, which harness.py reads.
+Each TonePrint pedal has its own editor, so calibrate one effect at a time. The
+result is MERGED into controls.yaml (existing effects are preserved) along with
+img/*.png anchors, which harness.py / gui.py read.
 
 Usage:
-    python3 calibrate.py --out controls.yaml
+    python3 calibrate.py --effect reverb --out controls.yaml
+    python3 calibrate.py --effect delay
+    python3 calibrate.py --list            # show calibratable effects + params
 """
 import argparse
 import os
-import time
 
 import yaml
 
@@ -19,21 +20,33 @@ try:
 except Exception:
     pyautogui = None
 
-# (recipe field, frequency control?) — order presented during calibration.
-SLIDERS = [
-    ("decay", False), ("pre_delay", False), ("diffusion", False),
-    ("early_refl", False), ("mod_rate", False), ("mod_depth", False),
-    ("hi_cut", True), ("lo_cut", True), ("mix", False),
-]
-BUTTONS = ["template_plate", "save", "beam"]
-
-# Sensible default ranges per control (engineering units); edit in controls.yaml after.
-RANGES = {
-    "decay": (0.3, 6.0), "pre_delay": (0, 200), "diffusion": (0, 100),
-    "early_refl": (0, 100), "mod_rate": (0, 100), "mod_depth": (0, 100),
-    "hi_cut": (2000, 20000), "lo_cut": (20, 1000), "mix": (0, 100),
+# field -> is-frequency/wide-range (log scale) + (min, max) default range, per effect.
+EFFECTS = {
+    "reverb":  {"decay": (False, 0.3, 6.0), "pre_delay": (False, 0, 200),
+                "diffusion": (False, 0, 100), "early_refl": (False, 0, 100),
+                "mod_rate": (False, 0, 100), "mod_depth": (False, 0, 100),
+                "hi_cut": (True, 2000, 20000), "lo_cut": (True, 20, 1000),
+                "mix": (False, 0, 100)},
+    "delay":   {"time_ms": (True, 20, 1500), "feedback": (False, 0, 100),
+                "mod_rate": (False, 0, 100), "mod_depth": (False, 0, 100),
+                "hi_cut": (True, 2000, 20000), "lo_cut": (True, 20, 1000),
+                "mix": (False, 0, 100)},
+    "chorus":  {"speed": (False, 0, 100), "depth": (False, 0, 100),
+                "delay_ms": (False, 1, 40), "hi_cut": (True, 2000, 20000),
+                "lo_cut": (True, 20, 1000), "mix": (False, 0, 100)},
+    "flanger": {"speed": (False, 0, 100), "depth": (False, 0, 100),
+                "feedback": (False, 0, 100), "manual": (False, 0, 100),
+                "hi_cut": (True, 2000, 20000), "mix": (False, 0, 100)},
+    "phaser":  {"speed": (False, 0, 100), "depth": (False, 0, 100),
+                "feedback": (False, 0, 100), "stages": (False, 2, 12),
+                "mix": (False, 0, 100)},
+    "pitch":   {"detune_cents": (False, -50, 50), "voice_mix": (False, 0, 100),
+                "delay_ms": (False, 0, 50), "hi_cut": (True, 2000, 20000),
+                "mix": (False, 0, 100)},
+    "tremolo": {"speed": (False, 0, 100), "depth": (False, 0, 100),
+                "shape": (False, 0, 100), "mix": (False, 0, 100)},
 }
-ANCHOR_W, ANCHOR_H = 90, 28  # pixel box captured around the cursor as a label template
+ANCHOR_W, ANCHOR_H = 90, 28  # box captured around the cursor as a label template
 
 
 def prompt(msg):
@@ -41,72 +54,62 @@ def prompt(msg):
 
 
 def capture_anchor(name, img_dir):
-    """Grab a small box around the current cursor position as a template PNG."""
     x, y = pyautogui.position()
     box = (x - ANCHOR_W // 2, y - ANCHOR_H // 2, ANCHOR_W, ANCHOR_H)
-    shot = pyautogui.screenshot(region=box)
-    path = os.path.join(img_dir, f"{name}.png")
-    shot.save(path)
-    return path, (x, y)
+    pyautogui.screenshot(region=box).save(os.path.join(img_dir, f"{name}.png"))
+    return os.path.join("img", f"{name}.png"), (x, y)
 
 
-def calibrate_slider(name, is_freq, img_dir):
-    prompt(f"[{name}] hover the control LABEL")
-    anchor_path, (ax, ay) = capture_anchor(name, img_dir)
-
-    prompt(f"[{name}] move to the LEFT end of its slider track")
+def calibrate_slider(effect, field, is_log, lo, hi, img_dir):
+    tag = f"{effect}_{field}"
+    prompt(f"[{tag}] hover the control LABEL")
+    anchor, (ax, ay) = capture_anchor(tag, img_dir)
+    prompt(f"[{tag}] move to the LEFT end of its slider track")
     lx, ly = pyautogui.position()
-    prompt(f"[{name}] move to the RIGHT end of its slider track")
+    prompt(f"[{tag}] move to the RIGHT end of its slider track")
     rx, ry = pyautogui.position()
-
-    lo, hi = RANGES.get(name, (0, 100))
     return {
-        "anchor": anchor_path,
-        "track_dx": lx - ax,
-        "track_dy": ly - ay,
+        "anchor": anchor,
+        "track_dx": lx - ax, "track_dy": ly - ay,
         "len_px": int(round(((rx - lx) ** 2 + (ry - ly) ** 2) ** 0.5)),
         "axis": "x" if abs(rx - lx) >= abs(ry - ly) else "y",
-        "min": lo, "max": hi,
-        "scale": "log" if is_freq else "linear",
+        "min": lo, "max": hi, "scale": "log" if is_log else "linear",
     }
 
 
-def calibrate_button(name, img_dir):
-    prompt(f"[{name}] hover the button/tile")
-    path, _ = capture_anchor(name, img_dir)
-    return {"anchor": path}
-
-
 def main():
-    p = argparse.ArgumentParser(description=__doc__)
+    p = argparse.ArgumentParser(description=__doc__,
+                                formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("--effect", choices=sorted(EFFECTS))
     p.add_argument("--out", default="controls.yaml")
     p.add_argument("--img-dir", default="img")
+    p.add_argument("--list", action="store_true", help="list effects and their params")
     args = p.parse_args()
 
+    if args.list or not args.effect:
+        for name, fields in EFFECTS.items():
+            print(f"{name:8} : {', '.join(fields)}")
+        return
     if pyautogui is None:
         raise SystemExit("pyautogui not installed — run `pip install -r requirements.txt`.")
 
     os.makedirs(args.img_dir, exist_ok=True)
-    print("Calibration. Keep the TonePrint Editor visible and don't move the window.\n"
-          "For each prompt, position the mouse as asked, then press Enter.\n")
+    controls = yaml.safe_load(open(args.out)) if os.path.exists(args.out) else {}
+    controls.setdefault("effects", {})
+    controls.setdefault("buttons", {})
+    controls.setdefault("knobs", {})
 
-    controls = {"reverb": {}, "buttons": {}, "knobs": {}}
-    for name, is_freq in SLIDERS:
-        controls["reverb"][name] = calibrate_slider(name, is_freq, args.img_dir)
-    for name in BUTTONS:
-        controls["buttons"][name] = calibrate_button(name, args.img_dir)
-
-    # Knob dropdowns are left as stubs — fill items{} once you know the menu labels.
-    for knob in ("decay_knob", "tone_knob", "fx_level"):
-        prompt(f"[knob:{knob}] hover its assignment dropdown")
-        path, _ = capture_anchor(f"knob_{knob}", args.img_dir)
-        controls["knobs"][knob] = {"anchor": path, "items": {}}
+    print(f"Calibrating '{args.effect}'. Keep its TonePrint Editor visible; don't move "
+          f"the window. Position the mouse as asked, then press Enter.\n")
+    effect_map = {}
+    for field, (is_log, lo, hi) in EFFECTS[args.effect].items():
+        effect_map[field] = calibrate_slider(args.effect, field, is_log, lo, hi, args.img_dir)
+    controls["effects"][args.effect] = effect_map
 
     with open(args.out, "w") as fh:
         yaml.safe_dump(controls, fh, sort_keys=False, default_flow_style=False)
-    print(f"\nWrote {args.out} and anchors to {args.img_dir}/.")
-    print("Verify with:  python3 harness.py recipes/lexicon-style-plate.yaml "
-          f"--controls {args.out} --dry-run")
+    print(f"\nMerged '{args.effect}' into {args.out} (anchors in {args.img_dir}/).")
+    print("Tip: also calibrate the template tiles + Save/Beam buttons under controls.yaml:buttons.")
 
 
 if __name__ == "__main__":
