@@ -1,10 +1,10 @@
-# Robots.txt for matthewmackes.github.io
+# Robots.txt for matthewmackes.com
 User-agent: *
 Allow: /
 Disallow: /.nojekyll
 
 # Sitemaps
-Sitemap: https://matthewmackes.github.io/sitemap.xml
+Sitemap: https://matthewmackes.com/sitemap.xml
 
 # Crawl delay
 Crawl-delay: 1
