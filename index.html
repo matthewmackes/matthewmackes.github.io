@@ -9,10 +9,10 @@
 <meta name="author" content="Matthew Mackes">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#1a73e8" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#202124" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#0f62fe" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161616" media="(prefers-color-scheme: dark)">
 <link rel="canonical" href="https://matthewmackes.com/">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%231a73e8'/><text x='16' y='23' font-family='sans-serif' font-size='18' font-weight='700' text-anchor='middle' fill='white'>M</text></svg>">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Matthew Mackes">
 <meta property="og:title" content="Matthew Mackes: security architect who builds and ships systems">
@@ -27,7 +27,8 @@
 <meta name="twitter:image" content="https://matthewmackes.com/og-card.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -37,7 +38,7 @@
    "@id": "https://matthewmackes.com/#profilepage",
    "url": "https://matthewmackes.com/",
    "name": "Matthew Mackes: security architect who builds and ships systems",
-   "dateModified": "2026-12-19",
+   "dateModified": "2026-12-20",
    "mainEntity": {
     "@id": "https://matthewmackes.com/#person"
    }
@@ -84,228 +85,341 @@
  ]
 }
 </script>
-<style>
-  :root{
-    --bg:#f8f9fa; --surface:#ffffff; --text:#202124; --muted:#5f6368; --line:#dadce0;
-    --primary:#1a73e8; --on-primary:#ffffff; --chip:#e8f0fe; --chip-text:#174ea6;
-    --shadow:0 1px 2px rgba(60,64,67,.3),0 1px 3px 1px rgba(60,64,67,.15);
-  }
-  @media (prefers-color-scheme: dark){
-    :root{
-      --bg:#202124; --surface:#292a2d; --text:#e8eaed; --muted:#9aa0a6; --line:#3c4043;
-      --primary:#8ab4f8; --on-primary:#202124; --chip:#303f5a; --chip-text:#d2e3fc;
-      --shadow:0 1px 2px rgba(0,0,0,.5),0 1px 3px 1px rgba(0,0,0,.3);
-    }
-  }
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{margin:0; background:var(--bg); color:var(--text); font:400 1rem/1.6 Roboto,"Helvetica Neue",Arial,sans-serif}
-  a{color:var(--primary)}
-  .bar{position:sticky; top:0; z-index:2; background:var(--surface); border-bottom:1px solid var(--line)}
-  .bar div{max-width:920px; margin:0 auto; padding:12px 20px; display:flex; flex-wrap:wrap; gap:6px 20px; align-items:center}
-  .bar strong{font-weight:500; font-size:1.1rem; margin-right:auto}
-  .bar a{text-decoration:none; font-weight:500; font-size:.9rem}
-  main{max-width:920px; margin:0 auto; padding:0 20px 48px}
-  section{padding-top:44px}
-  h1{font-size:clamp(2rem,5vw,2.9rem); line-height:1.15; font-weight:400; margin:0 0 14px}
-  h2{font-size:1.6rem; font-weight:400; margin:0 0 6px}
-  h3{font-size:1.15rem; font-weight:500; margin:0}
-  .lead{font-size:1.15rem; max-width:44rem}
-  .sub{color:var(--muted); margin:0 0 18px; max-width:44rem}
-  .hero img{display:block; width:100%; height:auto; border-radius:12px; margin-top:24px; box-shadow:var(--shadow)}
-  .card{background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:20px; box-shadow:var(--shadow)}
-  .btn{display:inline-block; background:var(--primary); color:var(--on-primary); text-decoration:none; font-weight:500;
-       padding:10px 24px; border-radius:999px; margin-top:6px}
-  .chips{list-style:none; padding:0; margin:14px 0 0; display:flex; flex-wrap:wrap; gap:8px}
-  .chips li{background:var(--chip); color:var(--chip-text); border-radius:8px; padding:3px 12px; font-size:.85rem; font-weight:500}
-  .timeline{list-style:none; margin:0; padding:0; border-left:2px solid var(--line)}
-  .entry{position:relative; padding:0 0 26px 24px}
-  .entry::before{content:""; position:absolute; left:-7px; top:6px; width:12px; height:12px; border-radius:50%; background:var(--primary)}
-  .when{margin:0 0 6px; font-weight:500; color:var(--muted); letter-spacing:.02em}
-  .role{margin:2px 0 10px; color:var(--muted)}
-  dl{margin:0} dt{font-weight:500; font-size:.8rem; letter-spacing:.08em; text-transform:uppercase; color:var(--primary); margin-top:10px}
-  dd{margin:0}
-  .grid{list-style:none; padding:0; margin:12px 0 0; display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:16px}
-  .proj p{margin:6px 0 10px} .proj a{font-weight:500; text-decoration:none}
-  .group{font-size:.85rem; font-weight:500; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); margin:22px 0 0}
-  .small{font-size:.85rem; color:var(--muted)}
-  footer{border-top:1px solid var(--line); margin-top:48px; padding:20px; text-align:center}
-</style>
 </head>
 <body>
-<nav class="bar" aria-label="Page sections"><div>
-  <strong>Matthew Mackes</strong>
-  <a href="#catalog">Catalog</a><a href="#timeline">Timeline</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
-</div></nav>
-<main>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="icon icon-security" aria-hidden="true"></span>Matthew Mackes</a>
+    <nav class="nav" aria-label="Page sections">
+      <a href="#catalog" aria-label="Catalog"><span class="icon icon-catalog" aria-hidden="true"></span><span class="label">Catalog</span></a>
+      <a href="#timeline" aria-label="Timeline"><span class="icon icon-event" aria-hidden="true"></span><span class="label">Timeline</span></a>
+      <a href="#projects" aria-label="Projects"><span class="icon icon-folder" aria-hidden="true"></span><span class="label">Projects</span></a>
+      <a href="#skills" aria-label="Skills"><span class="icon icon-skill" aria-hidden="true"></span><span class="label">Skills</span></a>
+      <a href="#contact" aria-label="Contact"><span class="icon icon-user" aria-hidden="true"></span><span class="label">Contact</span></a>
+    </nav>
+  </div>
+</header>
 
+<main id="main">
   <section class="hero" id="top">
-    <h1>Security architect who builds and ships systems</h1>
-    <p class="lead">
-      I have spent more than 25 years with my hands on the keyboard. I design security for large, regulated
-      companies, and I also build the things I design: networks, pipelines, clusters and software.
-    </p>
-    <p class="lead">
-      Today my work is AI risk and governance. Before that it was Zero Trust networks, security automation and
-      cloud. Along the way I have directed company-wide security programs and managed up to 45 projects at
-      once. This page shows what I built and delivered at each step, and the skills each step added.
-    </p>
-    <img src="og-card.png" width="1200" height="630" alt="matthewmackes.com: builder-operator, secures and ships the stack">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow"><span class="icon icon-location" aria-hidden="true"></span>Buffalo, New York</p>
+        <h1>Security architect who builds and ships systems</h1>
+        <p class="lead">
+          I have spent more than 25 years with my hands on the keyboard. I design security for large, regulated
+          companies, and I also build the things I design: networks, pipelines, clusters and software.
+        </p>
+        <p class="lead">
+          Today my work is AI risk and governance. Before that it was Zero Trust networks, security automation and
+          cloud. Along the way I have directed company-wide security programs and managed up to 45 projects at
+          once. This page shows what I built and delivered at each step, and the skills each step added.
+        </p>
+        <div class="hero-actions">
+          <a class="btn" href="https://ephemeral.team/">Open the catalog <span class="icon icon-launch" aria-hidden="true"></span></a>
+          <a class="btn btn-secondary" href="#timeline">See the timeline <span class="icon icon-arrow" aria-hidden="true"></span></a>
+        </div>
+      </div>
+      <dl class="facts">
+        <div class="fact">
+          <dt><span class="icon icon-time" aria-hidden="true"></span>Hands-on work</dt>
+          <dd>25+ years</dd>
+        </div>
+        <div class="fact">
+          <dt><span class="icon icon-ai" aria-hidden="true"></span>Current focus</dt>
+          <dd>AI risk and governance</dd>
+        </div>
+        <div class="fact">
+          <dt><span class="icon icon-partnership" aria-hidden="true"></span>Program scale</dt>
+          <dd>Up to 45 projects at once</dd>
+        </div>
+        <div class="fact">
+          <dt><span class="icon icon-tools" aria-hidden="true"></span>How I work</dt>
+          <dd>Design it, then build it</dd>
+        </div>
+      </dl>
+    </div>
   </section>
 
-  <section id="catalog">
-    <h2>Start with the AI catalog</h2>
-    <p class="sub">
-      Ephemeral Team is my learning project: one person and an AI assistant building real software together.
-      The catalog lists every open project, what each one does, and how far along it is.
-    </p>
-    <a class="btn" href="https://ephemeral.team/">Open the catalog at ephemeral.team</a>
-  </section>
+  <div class="wrap">
+    <section class="section" id="catalog">
+      <div class="section-head">
+        <span class="icon icon-lg icon-catalog" aria-hidden="true"></span>
+        <h2>Start with the AI catalog</h2>
+      </div>
+      <p class="sub">
+        Ephemeral Team is my learning project: one person and an AI assistant building real software together.
+        The catalog lists every open project, what each one does, and how far along it is.
+      </p>
+      <div class="panel catalog-panel">
+        <div class="catalog-mark" aria-hidden="true"><span class="icon icon-xl icon-education"></span></div>
+        <div>
+          <h3>Ephemeral Team</h3>
+          <p class="small" style="margin:0.35rem 0 0">Audio and systems projects, with status and source for each one.</p>
+        </div>
+        <a class="btn" href="https://ephemeral.team/">Open the catalog <span class="icon icon-launch" aria-hidden="true"></span></a>
+      </div>
+    </section>
 
-  <section id="timeline">
-    <h2>Timeline of delivery</h2>
-    <p class="sub">The last ten years, newest first. Each entry gives the problem, what I built and the result.
-      Employers are described, not named.
-      <span class="small"><a href="https://www.linkedin.com/in/matthewmackes/">Names and details are on LinkedIn.</a></span></p>
-    <ol class="timeline">
-      <li class="entry">
-        <p class="when">2025 to now</p>
-        <div class="card">
-          <h3>A global hotel group</h3>
-          <p class="role">Cybersecurity architect</p>
-          <dl>
-            <dt>Problem</dt><dd>A worldwide workforce started using generative AI tools. That brought new risks: sensitive data leaking, wrong or biased answers, and rules such as GDPR, CCPA and the EU AI Act.</dd>
-            <dt>Build</dt><dd>AI risk controls, data loss prevention policies and usage guardrails for Microsoft 365 Copilot. A governance and secure deployment plan for GitHub Copilot, from the editor to the repository, covering code security, IP protection and compliance scanning.</dd>
-            <dt>Result</dt><dd>Copilot is integrated across the Microsoft 365 suite with risk controls in place, and developers use AI coding tools inside a governed process.</dd>
-          </dl>
-          <ul class="chips" aria-label="Skills used"><li>AI risk and governance</li><li>Microsoft 365 Copilot</li><li>GitHub Copilot</li><li>Data loss prevention</li><li>Compliance</li></ul>
-        </div>
-      </li>
-      <li class="entry">
-        <p class="when">2024 to 2025</p>
-        <div class="card">
-          <h3>A national hotel brand</h3>
-          <p class="role">Senior manager, cybersecurity architect (contract)</p>
-          <dl>
-            <dt>Problem</dt><dd>New services and workloads needed a security review before they could be trusted, across cloud, on-premises and IoT.</dd>
-            <dt>Build</dt><dd>Security architecture reviews for full-stack services: identity controls, network design, automation, and SaaS and IaaS deployments, each backed by evidence-based testing.</dd>
-            <dt>Result</dt><dd>Teams across the company had one supportive partner and point of contact for security, and services were checked against the company's standards.</dd>
-          </dl>
-          <ul class="chips" aria-label="Skills used"><li>Security architecture review</li><li>Cloud security</li><li>IoT security</li><li>Identity</li><li>Governance</li></ul>
-        </div>
-      </li>
-      <li class="entry">
-        <p class="when">2024</p>
-        <div class="card">
-          <h3>A regional bank</h3>
-          <p class="role">Senior technical engineer, privileged access management (contract)</p>
-          <dl>
-            <dt>Problem</dt><dd>The bank needed to choose a new privileged access solution and write a request for proposals for it.</dd>
-            <dt>Build</dt><dd>A full picture of the environment gathered from existing tools, specifications, and meetings with stakeholders, development teams and internal auditors. Vendor proposals, quotes and solutions reviewed side by side.</dd>
-            <dt>Result</dt><dd>The contract closed with the findings, a report, a presentation and a recommendation delivered.</dd>
-          </dl>
-          <ul class="chips" aria-label="Skills used"><li>Privileged access management</li><li>CyberArk</li><li>Delinea</li><li>Microsoft Defender</li><li>Prisma Cloud</li></ul>
-        </div>
-      </li>
-      <li class="entry">
-        <p class="when">2022 to 2024</p>
-        <div class="card">
-          <h3>A global energy services company</h3>
-          <p class="role">Principal cloud and solutions security engineer, team manager</p>
-          <dl>
-            <dt>Problem</dt><dd>The company's IT services had moved from its own data centers to AWS, and the security of that move had to be checked from top to bottom.</dd>
-            <dt>Build</dt><dd>An audit of the whole move. Reviews of the CI/CD pipeline, the outside perimeter (automated), production patching, operating system vulnerabilities and identity setup: least privilege, multifactor sign-in and privilege elevation.</dd>
-            <dt>Result</dt><dd>Security weaknesses were found, written down and tracked from the initiative level to the story level, and the risks and fixes were reviewed with leadership and the CISO.</dd>
-          </dl>
-          <ul class="chips" aria-label="Skills used"><li>AWS</li><li>CI/CD security</li><li>Vulnerability management</li><li>Identity</li><li>Threat evaluation</li><li>Team leadership</li></ul>
-        </div>
-      </li>
-      <li class="entry">
-        <p class="when">2021 to 2022</p>
-        <div class="card">
-          <h3>A national insurance company</h3>
-          <p class="role">Cybersecurity enterprise architect</p>
-          <dl>
-            <dt>Problem</dt><dd>Software teams needed security built into their delivery pipelines by automation, not added by hand at the end.</dd>
-            <dt>Build</dt><dd>GitLab automations, static code testing (Veracode, SonarQube), Terraform automations, container scanning before and after release, continuous perimeter and open-port scanning, and release management policies.</dd>
-            <dt>Result</dt><dd>Developers had direct, hands-on help to understand each risk and resolve it, so releases could move forward securely.</dd>
-          </dl>
-          <ul class="chips" aria-label="Skills used"><li>DevSecOps</li><li>GitLab</li><li>SAST</li><li>Terraform</li><li>Container security</li><li>Release management</li></ul>
-        </div>
-      </li>
-      <li class="entry">
-        <p class="when">2018 to 2021</p>
-        <div class="card">
-          <h3>A regional health insurer</h3>
-          <p class="role">Cybersecurity enterprise architect, cyber lead</p>
-          <dl>
-            <dt>Problem</dt><dd>A regulated health business with strict data controls, and an attack path that had to be closed to meet New York State cyber rules for healthcare.</dd>
-            <dt>Build</dt><dd>Led the team that deployed a CyberArk vault and jump servers, so sign-ins pass through managed hosts. Created network zones of risk and trust. Tied identity to the HR system as the source of truth. Wrote the process for package and repository vulnerabilities. Set firewall and API gateway requirements. Ran threat models and security testing in the pipeline.</dd>
-            <dt>Result</dt><dd>Privileged sign-ins were controlled through managed hosts, the network was split into trust zones, and developers got feedback and fix options from every scan.</dd>
-          </dl>
-          <ul class="chips" aria-label="Skills used"><li>CyberArk</li><li>Zero Trust</li><li>IAM</li><li>Threat modeling</li><li>SAST and DAST</li><li>Terraform</li><li>Ansible</li></ul>
-        </div>
-      </li>
-      <li class="entry">
-        <p class="when">2015 to 2018</p>
-        <div class="card">
-          <h3>A regional bank</h3>
-          <p class="role">Enterprise architect, infrastructure (assistant vice president)</p>
-          <dl>
-            <dt>Problem</dt><dd>The bank was taking on cloud and software services and needed them to fit its risk profile, with a long-term plan for technology spending.</dd>
-            <dt>Build</dt><dd>Models of how the bank used software and platform services. Security review of sign-in, single sign-on, multifactor, elevated privilege and cloud security platforms. Led the work to join fully managed data center services to public cloud. Network automation blueprints built on open standards.</dd>
-            <dt>Result</dt><dd>Senior management had a lasting road map for technology investment, and network management began to shift to software.</dd>
-          </dl>
-          <ul class="chips" aria-label="Skills used"><li>Enterprise architecture</li><li>AWS and Azure</li><li>Hybrid cloud</li><li>Identity</li><li>Network automation</li><li>SDN</li></ul>
-        </div>
-      </li>
-      <li class="entry">
-        <p class="when">2000 to 2015</p>
-        <div class="card">
-          <h3>Earlier career</h3>
-          <p class="role">Field technician, consultant, then senior lead network engineer</p>
-          <p style="margin:0">Fifteen years of hands-on network, voice, security and virtualization engineering, including a
-            24-site fiber network in 3 rings running at 20 Gbps with failover, for a regional retail chain.</p>
-          <ul class="chips" aria-label="Skills used"><li>Network design</li><li>VoIP</li><li>Virtualization</li><li>Storage</li><li>Linux administration</li></ul>
-        </div>
-      </li>
-    </ol>
-  </section>
+    <section class="section" id="timeline">
+      <div class="section-head">
+        <span class="icon icon-lg icon-event" aria-hidden="true"></span>
+        <h2>Timeline of delivery</h2>
+      </div>
+      <p class="sub">The last ten years, newest first. Each entry gives the problem, what I built and the result.
+        Employers are described, not named.
+        <span class="small"><a href="https://www.linkedin.com/in/matthewmackes/">Names and details are on LinkedIn.</a></span></p>
+      <ol class="timeline">
+        <li class="entry">
+          <p class="when">2025 to now</p>
+          <div class="panel">
+            <div class="card-head">
+              <div class="card-mark" aria-hidden="true"><span class="icon icon-lg icon-ai"></span></div>
+              <div>
+                <h3>A global hotel group</h3>
+                <p class="role">Cybersecurity architect</p>
+              </div>
+            </div>
+            <dl class="steps">
+              <div class="step"><dt><span class="icon icon-warning" aria-hidden="true"></span>Problem</dt><dd>A worldwide workforce started using generative AI tools. That brought new risks: sensitive data leaking, wrong or biased answers, and rules such as GDPR, CCPA and the EU AI Act.</dd></div>
+              <div class="step"><dt><span class="icon icon-tools" aria-hidden="true"></span>Build</dt><dd>AI risk controls, data loss prevention policies and usage guardrails for Microsoft 365 Copilot. A governance and secure deployment plan for GitHub Copilot, from the editor to the repository, covering code security, IP protection and compliance scanning.</dd></div>
+              <div class="step"><dt><span class="icon icon-result" aria-hidden="true"></span>Result</dt><dd>Copilot is integrated across the Microsoft 365 suite with risk controls in place, and developers use AI coding tools inside a governed process.</dd></div>
+            </dl>
+            <ul class="chips" aria-label="Skills used"><li>AI risk and governance</li><li>Microsoft 365 Copilot</li><li>GitHub Copilot</li><li>Data loss prevention</li><li>Compliance</li></ul>
+          </div>
+        </li>
+        <li class="entry">
+          <p class="when">2024 to 2025</p>
+          <div class="panel">
+            <div class="card-head">
+              <div class="card-mark" aria-hidden="true"><span class="icon icon-lg icon-review"></span></div>
+              <div>
+                <h3>A national hotel brand</h3>
+                <p class="role">Senior manager, cybersecurity architect (contract)</p>
+              </div>
+            </div>
+            <dl class="steps">
+              <div class="step"><dt><span class="icon icon-warning" aria-hidden="true"></span>Problem</dt><dd>New services and workloads needed a security review before they could be trusted, across cloud, on-premises and IoT.</dd></div>
+              <div class="step"><dt><span class="icon icon-tools" aria-hidden="true"></span>Build</dt><dd>Security architecture reviews for full-stack services: identity controls, network design, automation, and SaaS and IaaS deployments, each backed by evidence-based testing.</dd></div>
+              <div class="step"><dt><span class="icon icon-result" aria-hidden="true"></span>Result</dt><dd>Teams across the company had one supportive partner and point of contact for security, and services were checked against the company's standards.</dd></div>
+            </dl>
+            <ul class="chips" aria-label="Skills used"><li>Security architecture review</li><li>Cloud security</li><li>IoT security</li><li>Identity</li><li>Governance</li></ul>
+          </div>
+        </li>
+        <li class="entry">
+          <p class="when">2024</p>
+          <div class="panel">
+            <div class="card-head">
+              <div class="card-mark" aria-hidden="true"><span class="icon icon-lg icon-password"></span></div>
+              <div>
+                <h3>A regional bank</h3>
+                <p class="role">Senior technical engineer, privileged access management (contract)</p>
+              </div>
+            </div>
+            <dl class="steps">
+              <div class="step"><dt><span class="icon icon-warning" aria-hidden="true"></span>Problem</dt><dd>The bank needed to choose a new privileged access solution and write a request for proposals for it.</dd></div>
+              <div class="step"><dt><span class="icon icon-tools" aria-hidden="true"></span>Build</dt><dd>A full picture of the environment gathered from existing tools, specifications, and meetings with stakeholders, development teams and internal auditors. Vendor proposals, quotes and solutions reviewed side by side.</dd></div>
+              <div class="step"><dt><span class="icon icon-result" aria-hidden="true"></span>Result</dt><dd>The contract closed with the findings, a report, a presentation and a recommendation delivered.</dd></div>
+            </dl>
+            <ul class="chips" aria-label="Skills used"><li>Privileged access management</li><li>CyberArk</li><li>Delinea</li><li>Microsoft Defender</li><li>Prisma Cloud</li></ul>
+          </div>
+        </li>
+        <li class="entry">
+          <p class="when">2022 to 2024</p>
+          <div class="panel">
+            <div class="card-head">
+              <div class="card-mark" aria-hidden="true"><span class="icon icon-lg icon-cloud-audit"></span></div>
+              <div>
+                <h3>A global energy services company</h3>
+                <p class="role">Principal cloud and solutions security engineer, team manager</p>
+              </div>
+            </div>
+            <dl class="steps">
+              <div class="step"><dt><span class="icon icon-warning" aria-hidden="true"></span>Problem</dt><dd>The company's IT services had moved from its own data centers to AWS, and the security of that move had to be checked from top to bottom.</dd></div>
+              <div class="step"><dt><span class="icon icon-tools" aria-hidden="true"></span>Build</dt><dd>An audit of the whole move. Reviews of the CI/CD pipeline, the outside perimeter (automated), production patching, operating system vulnerabilities and identity setup: least privilege, multifactor sign-in and privilege elevation.</dd></div>
+              <div class="step"><dt><span class="icon icon-result" aria-hidden="true"></span>Result</dt><dd>Security weaknesses were found, written down and tracked from the initiative level to the story level, and the risks and fixes were reviewed with leadership and the CISO.</dd></div>
+            </dl>
+            <ul class="chips" aria-label="Skills used"><li>AWS</li><li>CI/CD security</li><li>Vulnerability management</li><li>Identity</li><li>Threat evaluation</li><li>Team leadership</li></ul>
+          </div>
+        </li>
+        <li class="entry">
+          <p class="when">2021 to 2022</p>
+          <div class="panel">
+            <div class="card-head">
+              <div class="card-mark" aria-hidden="true"><span class="icon icon-lg icon-deploy"></span></div>
+              <div>
+                <h3>A national insurance company</h3>
+                <p class="role">Cybersecurity enterprise architect</p>
+              </div>
+            </div>
+            <dl class="steps">
+              <div class="step"><dt><span class="icon icon-warning" aria-hidden="true"></span>Problem</dt><dd>Software teams needed security built into their delivery pipelines by automation, not added by hand at the end.</dd></div>
+              <div class="step"><dt><span class="icon icon-tools" aria-hidden="true"></span>Build</dt><dd>GitLab automations, static code testing (Veracode, SonarQube), Terraform automations, container scanning before and after release, continuous perimeter and open-port scanning, and release management policies.</dd></div>
+              <div class="step"><dt><span class="icon icon-result" aria-hidden="true"></span>Result</dt><dd>Developers had direct, hands-on help to understand each risk and resolve it, so releases could move forward securely.</dd></div>
+            </dl>
+            <ul class="chips" aria-label="Skills used"><li>DevSecOps</li><li>GitLab</li><li>SAST</li><li>Terraform</li><li>Container security</li><li>Release management</li></ul>
+          </div>
+        </li>
+        <li class="entry">
+          <p class="when">2018 to 2021</p>
+          <div class="panel">
+            <div class="card-head">
+              <div class="card-mark" aria-hidden="true"><span class="icon icon-lg icon-locked"></span></div>
+              <div>
+                <h3>A regional health insurer</h3>
+                <p class="role">Cybersecurity enterprise architect, cyber lead</p>
+              </div>
+            </div>
+            <dl class="steps">
+              <div class="step"><dt><span class="icon icon-warning" aria-hidden="true"></span>Problem</dt><dd>A regulated health business with strict data controls, and an attack path that had to be closed to meet New York State cyber rules for healthcare.</dd></div>
+              <div class="step"><dt><span class="icon icon-tools" aria-hidden="true"></span>Build</dt><dd>Led the team that deployed a CyberArk vault and jump servers, so sign-ins pass through managed hosts. Created network zones of risk and trust. Tied identity to the HR system as the source of truth. Wrote the process for package and repository vulnerabilities. Set firewall and API gateway requirements. Ran threat models and security testing in the pipeline.</dd></div>
+              <div class="step"><dt><span class="icon icon-result" aria-hidden="true"></span>Result</dt><dd>Privileged sign-ins were controlled through managed hosts, the network was split into trust zones, and developers got feedback and fix options from every scan.</dd></div>
+            </dl>
+            <ul class="chips" aria-label="Skills used"><li>CyberArk</li><li>Zero Trust</li><li>IAM</li><li>Threat modeling</li><li>SAST and DAST</li><li>Terraform</li><li>Ansible</li></ul>
+          </div>
+        </li>
+        <li class="entry">
+          <p class="when">2015 to 2018</p>
+          <div class="panel">
+            <div class="card-head">
+              <div class="card-mark" aria-hidden="true"><span class="icon icon-lg icon-enterprise"></span></div>
+              <div>
+                <h3>A regional bank</h3>
+                <p class="role">Enterprise architect, infrastructure (assistant vice president)</p>
+              </div>
+            </div>
+            <dl class="steps">
+              <div class="step"><dt><span class="icon icon-warning" aria-hidden="true"></span>Problem</dt><dd>The bank was taking on cloud and software services and needed them to fit its risk profile, with a long-term plan for technology spending.</dd></div>
+              <div class="step"><dt><span class="icon icon-tools" aria-hidden="true"></span>Build</dt><dd>Models of how the bank used software and platform services. Security review of sign-in, single sign-on, multifactor, elevated privilege and cloud security platforms. Led the work to join fully managed data center services to public cloud. Network automation blueprints built on open standards.</dd></div>
+              <div class="step"><dt><span class="icon icon-result" aria-hidden="true"></span>Result</dt><dd>Senior management had a lasting road map for technology investment, and network management began to shift to software.</dd></div>
+            </dl>
+            <ul class="chips" aria-label="Skills used"><li>Enterprise architecture</li><li>AWS and Azure</li><li>Hybrid cloud</li><li>Identity</li><li>Network automation</li><li>SDN</li></ul>
+          </div>
+        </li>
+        <li class="entry">
+          <p class="when">2000 to 2015</p>
+          <div class="panel">
+            <div class="card-head">
+              <div class="card-mark" aria-hidden="true"><span class="icon icon-lg icon-network"></span></div>
+              <div>
+                <h3>Earlier career</h3>
+                <p class="role">Field technician, consultant, then senior lead network engineer</p>
+              </div>
+            </div>
+            <p style="margin:0">Fifteen years of hands-on network, voice, security and virtualization engineering, including a
+              24-site fiber network in 3 rings running at 20 Gbps with failover, for a regional retail chain.</p>
+            <ul class="chips" aria-label="Skills used"><li>Network design</li><li>VoIP</li><li>Virtualization</li><li>Storage</li><li>Linux administration</li></ul>
+          </div>
+        </li>
+      </ol>
+    </section>
 
-  <section id="projects">
-    <h2>Projects</h2>
-    <p class="sub">Open projects I build outside of work, most of them with an AI assistant as a programming
-      partner. The same list, with more detail, is in the <a href="https://ephemeral.team/">catalog</a>.</p>
-    <p class="group">Audio</p>
-    <ul class="grid">
-        <li class="card proj"><h3>1994</h3><p>Reverbs, delays and modulation effects in one plugin and app. In development; no release yet.</p><a href="https://ephemeral.team/">About the project</a></li>
-        <li class="card proj"><h3>1994 in a pedal</h3><p>A plan to run the same effects on a small guitar pedal with new firmware. Nothing built yet.</p><a href="https://ephemeral.team/">About the project</a></li>
-        <li class="card proj"><h3>MAP2: Mackes Audio Platform 2</h3><p>A real-time guitar and audio processor built from an ordinary Linux PC, with a C++ engine, a Python API and a React dashboard. Release 1.0.0.</p><a href="https://github.com/matthewmackes/map2-audio">Repository</a></li>
-        <li class="card proj"><h3>Mackes MIDI Matrix</h3><p>MIDI routing and controller management for Linux, written in Rust: a background service plus a terminal app.</p><a href="https://github.com/matthewmackes/mackes-midi-matrix">Repository</a></li>
-    </ul>
-    <p class="group">Systems</p>
-    <ul class="grid">
-        <li class="card proj"><h3>Construct (Magic Mesh)</h3><p>A private, encrypted mesh for a small group of computers with no central server, plus a thin-client desktop. Release 12.1.1.</p><a href="https://github.com/matthewmackes/magic-mesh">Repository</a></li>
-        <li class="card proj"><h3>Magic Mesh Browser Stack</h3><p>The preserved browser code from an earlier version of Construct, kept with its full history.</p><a href="https://github.com/matthewmackes/magic-mesh-browser-stack">Repository</a></li>
-        <li class="card proj"><h3>Fedora Workstation Setup</h3><p>An installer that turns a minimal Fedora system into a desktop or a screenless guitar-effects box.</p><a href="https://github.com/matthewmackes/fedora-ws-setup">Repository</a></li>
-        <li class="card proj"><h3>MDE LLM-PROXY</h3><p>A launcher, local proxy and web console that connect an AI coding tool to other AI models. Release 2.2.0.</p><a href="https://github.com/matthewmackes/MACKESCODE-AI-PROXY">Repository</a></li>
-        <li class="card proj"><h3>MDE-KDECnt-Rust</h3><p>A Rust library that speaks the KDE Connect protocol for phone-to-desktop links. Archived.</p><a href="https://github.com/matthewmackes/MDE-KDECnt-Rust">Repository</a></li>
-    </ul>
-  </section>
+    <section class="section" id="projects">
+      <div class="section-head">
+        <span class="icon icon-lg icon-folder" aria-hidden="true"></span>
+        <h2>Projects</h2>
+      </div>
+      <p class="sub">Open projects I build outside of work, most of them with an AI assistant as a programming
+        partner. The same list, with more detail, is in the <a href="https://ephemeral.team/">catalog</a>.</p>
+      <p class="group"><span class="icon icon-music" aria-hidden="true"></span>Audio</p>
+      <ul class="grid">
+        <li class="panel proj">
+          <div class="card-head"><div class="card-mark" aria-hidden="true"><span class="icon icon-lg icon-headphones"></span></div><div><h3>1994</h3><span class="status">In development</span></div></div>
+          <p>Reverbs, delays and modulation effects in one plugin and app. In development; no release yet.</p>
+          <a href="https://ephemeral.team/">About the project <span class="icon icon-arrow" aria-hidden="true"></span></a>
+        </li>
+        <li class="panel proj">
+          <div class="card-head"><div class="card-mark" aria-hidden="true"><span class="icon icon-lg icon-chip"></span></div><div><h3>1994 in a pedal</h3><span class="status">Plan</span></div></div>
+          <p>A plan to run the same effects on a small guitar pedal with new firmware. Nothing built yet.</p>
+          <a href="https://ephemeral.team/">About the project <span class="icon icon-arrow" aria-hidden="true"></span></a>
+        </li>
+        <li class="panel proj">
+          <div class="card-head"><div class="card-mark" aria-hidden="true"><span class="icon icon-lg icon-console"></span></div><div><h3>MAP2: Mackes Audio Platform 2</h3><span class="status">Release 1.0.0</span></div></div>
+          <p>A real-time guitar and audio processor built from an ordinary Linux PC, with a C++ engine, a Python API and a React dashboard. Release 1.0.0.</p>
+          <a href="https://github.com/matthewmackes/map2-audio">Repository <span class="icon icon-arrow" aria-hidden="true"></span></a>
+        </li>
+        <li class="panel proj">
+          <div class="card-head"><div class="card-mark" aria-hidden="true"><span class="icon icon-lg icon-connect"></span></div><div><h3>Mackes MIDI Matrix</h3><span class="status">Linux / Rust</span></div></div>
+          <p>MIDI routing and controller management for Linux, written in Rust: a background service plus a terminal app.</p>
+          <a href="https://github.com/matthewmackes/mackes-midi-matrix">Repository <span class="icon icon-arrow" aria-hidden="true"></span></a>
+        </li>
+      </ul>
+      <p class="group"><span class="icon icon-laptop" aria-hidden="true"></span>Systems</p>
+      <ul class="grid">
+        <li class="panel proj">
+          <div class="card-head"><div class="card-mark" aria-hidden="true"><span class="icon icon-lg icon-mesh"></span></div><div><h3>Construct (Magic Mesh)</h3><span class="status">Release 12.1.1</span></div></div>
+          <p>A private, encrypted mesh for a small group of computers with no central server, plus a thin-client desktop. Release 12.1.1.</p>
+          <a href="https://github.com/matthewmackes/magic-mesh">Repository <span class="icon icon-arrow" aria-hidden="true"></span></a>
+        </li>
+        <li class="panel proj">
+          <div class="card-head"><div class="card-mark" aria-hidden="true"><span class="icon icon-lg icon-web"></span></div><div><h3>Magic Mesh Browser Stack</h3><span class="status">Preserved</span></div></div>
+          <p>The preserved browser code from an earlier version of Construct, kept with its full history.</p>
+          <a href="https://github.com/matthewmackes/magic-mesh-browser-stack">Repository <span class="icon icon-arrow" aria-hidden="true"></span></a>
+        </li>
+        <li class="panel proj">
+          <div class="card-head"><div class="card-mark" aria-hidden="true"><span class="icon icon-lg icon-linux"></span></div><div><h3>Fedora Workstation Setup</h3><span class="status">Installer</span></div></div>
+          <p>An installer that turns a minimal Fedora system into a desktop or a screenless guitar-effects box.</p>
+          <a href="https://github.com/matthewmackes/fedora-ws-setup">Repository <span class="icon icon-arrow" aria-hidden="true"></span></a>
+        </li>
+        <li class="panel proj">
+          <div class="card-head"><div class="card-mark" aria-hidden="true"><span class="icon icon-lg icon-bot"></span></div><div><h3>MDE LLM-PROXY</h3><span class="status">Release 2.2.0</span></div></div>
+          <p>A launcher, local proxy and web console that connect an AI coding tool to other AI models. Release 2.2.0.</p>
+          <a href="https://github.com/matthewmackes/MACKESCODE-AI-PROXY">Repository <span class="icon icon-arrow" aria-hidden="true"></span></a>
+        </li>
+        <li class="panel proj">
+          <div class="card-head"><div class="card-mark" aria-hidden="true"><span class="icon icon-lg icon-mobile"></span></div><div><h3>MDE-KDECnt-Rust</h3><span class="status">Archived</span></div></div>
+          <p>A Rust library that speaks the KDE Connect protocol for phone-to-desktop links. Archived.</p>
+          <a href="https://github.com/matthewmackes/MDE-KDECnt-Rust">Repository <span class="icon icon-arrow" aria-hidden="true"></span></a>
+        </li>
+      </ul>
+    </section>
 
-  <section id="skills">
-    <h2>Skills</h2>
-    <p class="sub">Built up across the timeline above and the projects.</p>
-    <ul class="chips"><li>AI risk and governance</li><li>Zero Trust architecture</li><li>DevSecOps</li><li>CI/CD security</li><li>Privileged access management</li><li>Cloud security (AWS, Azure)</li><li>Infrastructure as code (Terraform)</li><li>Automation (Python, Bash, Ansible)</li><li>Application security testing</li><li>Network engineering</li><li>Linux, full stack</li><li>Rust and C</li><li>Real-time digital audio</li><li>API development</li><li>Clusters</li></ul>
-  </section>
+    <section class="section" id="skills">
+      <div class="section-head">
+        <span class="icon icon-lg icon-skill" aria-hidden="true"></span>
+        <h2>Skills</h2>
+      </div>
+      <p class="sub">Built up across the timeline above and the projects.</p>
+      <ul class="skills">
+        <li><span class="icon icon-ai" aria-hidden="true"></span>AI risk and governance</li>
+        <li><span class="icon icon-security" aria-hidden="true"></span>Zero Trust architecture</li>
+        <li><span class="icon icon-deploy" aria-hidden="true"></span>DevSecOps</li>
+        <li><span class="icon icon-ci" aria-hidden="true"></span>CI/CD security</li>
+        <li><span class="icon icon-password" aria-hidden="true"></span>Privileged access management</li>
+        <li><span class="icon icon-cloud" aria-hidden="true"></span>Cloud security (AWS, Azure)</li>
+        <li><span class="icon icon-flow" aria-hidden="true"></span>Infrastructure as code (Terraform)</li>
+        <li><span class="icon icon-terminal" aria-hidden="true"></span>Automation (Python, Bash, Ansible)</li>
+        <li><span class="icon icon-review" aria-hidden="true"></span>Application security testing</li>
+        <li><span class="icon icon-network" aria-hidden="true"></span>Network engineering</li>
+        <li><span class="icon icon-linux" aria-hidden="true"></span>Linux, full stack</li>
+        <li><span class="icon icon-code" aria-hidden="true"></span>Rust and C</li>
+        <li><span class="icon icon-music" aria-hidden="true"></span>Real-time digital audio</li>
+        <li><span class="icon icon-api" aria-hidden="true"></span>API development</li>
+        <li><span class="icon icon-k8s" aria-hidden="true"></span>Clusters</li>
+      </ul>
+    </section>
 
-  <section id="contact">
-    <h2>Contact</h2>
-    <p><a class="btn" href="https://www.linkedin.com/in/matthewmackes/">LinkedIn</a> &nbsp; <a class="btn" href="https://github.com/matthewmackes">GitHub</a></p>
-    <p class="small">Happy to talk about security, AI governance and building systems.</p>
-  </section>
-
+    <section class="section" id="contact">
+      <div class="section-head">
+        <span class="icon icon-lg icon-user" aria-hidden="true"></span>
+        <h2>Contact</h2>
+      </div>
+      <p class="sub">Happy to talk about security, AI governance and building systems.</p>
+      <div class="contact-row">
+        <a class="btn" href="https://www.linkedin.com/in/matthewmackes/"><span class="icon icon-linkedin" aria-hidden="true"></span>LinkedIn</a>
+        <a class="btn btn-secondary" href="https://github.com/matthewmackes"><span class="icon icon-github" aria-hidden="true"></span>GitHub</a>
+      </div>
+    </section>
+  </div>
 </main>
-<footer class="small">&copy; 2026 Matthew Mackes &middot; Buffalo, New York</footer>
+
+<footer class="site-footer small">
+  <div class="wrap">
+    <p>&copy; 2026 Matthew Mackes</p>
+    <p><span class="icon icon-location" aria-hidden="true"></span>Buffalo, New York</p>
+    <p>Icons from Mackes-Carbon, Apache License 2.0</p>
+  </div>
+</footer>
 </body>
 </html>
